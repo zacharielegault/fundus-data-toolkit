@@ -33,7 +33,6 @@ managed = true
 line-length = 120
 
 [tool.ruff.lint]
-fix = true
 select = ["E", "F", "I", "RUF", "TCH"]
 fixable = ["I", "RUF100", "TCH"]
 
