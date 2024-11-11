@@ -11,7 +11,7 @@ dependencies = [
     "pandas",
     "lightning",
     "matplotlib",
-    "nntools @ git+https://github.com/ClementPla/NNTools@attrs_dataset",
+    "nntools",
     "timm",
 ]
 readme = "README.md"
@@ -26,8 +26,11 @@ build-backend = "hatchling.build"
 [tool.hatch.metadata]
 allow-direct-references = true
 
-[tool.rye]
+[tool.uv]
 managed = true
+
+# [tool.uv.sources]
+# nntools = { workspace = true }
 
 [tool.ruff]
 line-length = 120
