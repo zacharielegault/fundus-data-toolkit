@@ -36,8 +36,8 @@ managed = true
 line-length = 120
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "RUF", "TCH"]
-fixable = ["I", "RUF100", "TCH"]
+select = ["E", "F", "I", "RUF", "TC"]
+fixable = ["I", "RUF100", "TC"]
 
 [tool.ruff.format]
 docstring-code-format = true
