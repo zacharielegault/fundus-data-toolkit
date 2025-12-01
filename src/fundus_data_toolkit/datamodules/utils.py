@@ -33,7 +33,7 @@ class MergedDatamodule(LightningDataModule):
 
         self.img_size = datamodules[0].img_size
         self.batch_size = datamodules[0].batch_size
-        self.eval_batch_size = datamodules[0].eval_batch
+        self.eval_batch_size = datamodules[0].eval_batch_size
         self.num_workers = datamodules[0].num_workers
         self.persistent_workers = datamodules[0].persistent_workers
 
@@ -56,6 +56,12 @@ class MergedDatamodule(LightningDataModule):
                 self.test = [dm.test for dm in self.datamodules if dm.test is not None]
             else:
                 self.test = concat_datasets_if_needed([dm.test for dm in self.datamodules if dm.test is not None])
+
+    def setup_all(self):
+        self.setup("fit")
+        self.setup("validate")
+        self.setup("test")
+        return self
 
     def train_dataloader(self) -> DataLoader:
         if self.train is None:
@@ -114,6 +120,6 @@ def merge_existing_datamodules(
     if len(datamodules) == 1:
         return datamodules[0]
 
-    new_datamodule = MergedDatamodule(*datamodules, separate_test_sets=separate_test_sets)
+    new_datamodule = MergedDatamodule(datamodules, separate_test_sets=separate_test_sets)
 
     return new_datamodule
